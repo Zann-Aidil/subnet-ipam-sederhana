@@ -1,0 +1,78 @@
+{
+  "info": {
+    "name": "Subnet IPAM Sederhana API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Cek Kesehatan Layanan",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/health"
+      }
+    },
+    {
+      "name": "Daftar Subnet Lantai",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/subnets"
+      }
+    },
+    {
+      "name": "Tambah Subnet Lantai Baru",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nomor_lantai\": 5,\n  \"nama_zona\": \"Ruang Riset Mahasiswa\",\n  \"vlan_id\": 150,\n  \"notasi_cidr\": \"172.16.50.0/26\",\n  \"ip_gateway\": \"172.16.50.1\"\n}"
+        },
+        "url": "{{base_url}}/api/subnets"
+      }
+    },
+    {
+      "name": "Daftar Alokasi IP",
+      "request": {
+        "method": "GET",
+        "url": "{{base_url}}/api/alokasi"
+      }
+    },
+    {
+      "name": "Catat Alokasi IP Statis Baru",
+      "request": {
+        "method": "POST",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"subnet_id\": 3,\n  \"alamat_ip\": \"172.16.30.35\",\n  \"nama_perangkat\": \"Switch-Akses-Lab-B\",\n  \"mac_address\": \"AA:BB:CC:11:22:35\",\n  \"nama_switch\": \"SW-L3-CORE\",\n  \"nomor_port_switch\": 12,\n  \"penanggung_jawab\": \"Fauzan Aidil Luthfi\",\n  \"status_alokasi\": \"aktif\"\n}"
+        },
+        "url": "{{base_url}}/api/alokasi"
+      }
+    },
+    {
+      "name": "Ubah Status Alokasi",
+      "request": {
+        "method": "PATCH",
+        "header": [{ "key": "Content-Type", "value": "application/json" }],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"status_alokasi\": \"dicadangkan\"\n}"
+        },
+        "url": "{{base_url}}/api/alokasi/1/status"
+      }
+    },
+    {
+      "name": "Hapus Alokasi IP",
+      "request": {
+        "method": "DELETE",
+        "url": "{{base_url}}/api/alokasi/2"
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:3020"
+    }
+  ]
+}

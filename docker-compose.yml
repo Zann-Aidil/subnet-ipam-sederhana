@@ -1,0 +1,37 @@
+services:
+  mysql-ipam:
+    image: mysql:8.0
+    container_name: ipam_mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_DATABASE: db_ipam_gedung
+    ports:
+      - "3308:3306"
+    volumes:
+      - ./sql/init_ipam.sql:/docker-entrypoint-initdb.d/init_ipam.sql:ro
+
+  phpmyadmin-ipam:
+    image: phpmyadmin/phpmyadmin:latest
+    container_name: ipam_phpmyadmin
+    depends_on:
+      - mysql-ipam
+    environment:
+      PMA_HOST: mysql-ipam
+      PMA_PORT: 3306
+    ports:
+      - "8083:80"
+
+  api-ipam:
+    build: .
+    container_name: ipam_api
+    depends_on:
+      - mysql-ipam
+    environment:
+      PORT: 3020
+      DB_HOST: mysql-ipam
+      DB_PORT: 3306
+      DB_USER: root
+      DB_PASSWORD: rootpassword
+      DB_NAME: db_ipam_gedung
+    ports:
+      - "3020:3020"
