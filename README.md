@@ -54,4 +54,4 @@ Koleksi uji API tersedia di `postman/ipam_sederhana.postman_collection.json`.
 
 ## Lisensi
 
-Proyek ini dirilis di bawah lisensi MIT. Lihat berkas [LICENSE](LICENSE) untuk rincian lengkap.
+Proyek ini menggunakan [Apache License 2.0](LICENSE).
