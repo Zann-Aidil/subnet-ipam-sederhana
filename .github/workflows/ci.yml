@@ -1,0 +1,24 @@
+name: Pengujian Unit
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test-node:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Siapkan Node.js 20
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Periksa sintaks dan jalankan unit test
+        run: |
+          node --check tests/ipv4Math.test.mjs
+          node --test tests/ipv4Math.test.mjs
